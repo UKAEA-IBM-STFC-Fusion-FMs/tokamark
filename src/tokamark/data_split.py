@@ -4,10 +4,11 @@ Python style reference: https://google.github.io/styleguide/pyguide.html
 """
 
 import os
+from typing import cast
 import pandas as pd
 import random
 
-from tokamark.tools.path import DEFAULT_TOKAMARK_DATA_SPLITS_FILE
+from tokamark.tools.path import RANDOM_SPLIT_TOKAMARK_DATA_SPLITS_FILE
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -18,7 +19,7 @@ def get_train_test_val_shots(
     max_index_for_test: int | None = None,
     shuffle: bool = False,
     seed: int = 42,
-    data_splits_file_path: str = DEFAULT_TOKAMARK_DATA_SPLITS_FILE,
+    data_splits_file_path: str = RANDOM_SPLIT_TOKAMARK_DATA_SPLITS_FILE,
 ) -> tuple[list, list, list]:
     """
     Generate lists of shot IDs for training, testing, and validation. These lists can be subsets of the corresponding
@@ -45,8 +46,8 @@ def get_train_test_val_shots(
         For reproducibility of the rnd sequence.
         Optional. Default: 42.
     data_splits_file_path : str
-        Pato to the data splits CSV file.
-        Optional. Default: `tokamark.tools.path.DEFAULT_TOKAMARK_DATA_SPLITS_FILE`.
+        Path to the data splits CSV file.
+        Optional. Default: `tokamark.tools.path.RANDOM_SPLIT_TOKAMARK_DATA_SPLITS_FILE`.
 
     Returns
     -------
@@ -110,7 +111,8 @@ def read_data_split_csv(csv_path: str) -> tuple[list, list, list]:
     if not os.path.exists(csv_path):
         raise FileNotFoundError(f"CSV not found at {csv_path}")
 
-    df = pd.read_csv(csv_path)
+    df = pd.read_csv(csv_path)  # noqa - Ignore missing parameter(s)
+    df = cast(pd.DataFrame, df)
 
     shot_ids_for_train = df[df["train"] == True]["shot_id"].tolist()  # noqa - Ignore E712, "is" comparison fails
     shot_ids_for_test = df[df["test"] == True]["shot_id"].tolist()  # noqa - Ignore E712, "is" comparison fails

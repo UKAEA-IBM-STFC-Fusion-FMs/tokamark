@@ -42,16 +42,17 @@
 - equilibrium-beta_tor
 13298:
 - soft_x_rays-horizontal_cam_upper
-13822:
-- magnetics-b_field_pol_probe_omv_voltage
 15741:
 - equilibrium-x_point_r
 15926:
 - equilibrium-beta_normal
 - equilibrium-beta_pol
 - equilibrium-bphi_rmag
+- equilibrium-dpressure_dpsi
+- equilibrium-f_df_dpsi
 17404:
-- equilibrium-bphi_rmag
+- equilibrium-beta_pol
+- equilibrium-dpressure_dpsi
 19450:
 - soft_x_rays-horizontal_cam_upper
 19453:

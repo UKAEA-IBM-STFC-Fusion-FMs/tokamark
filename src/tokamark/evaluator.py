@@ -34,19 +34,18 @@ import os.path
 from pathlib import Path
 import pandas as pd
 import numpy as np
-from typing import Union, Any, Optional, Literal
+from typing import Union, Any, Optional, Literal, cast
 
 from torch import Tensor as TorchTensor
 
 from tokamark.tasks import GROUP_TASKS, TASKS_CONFIGS_MAP, get_signals_metadata
 
-
 # ----------------------------------------------------------------------------------------------------------------------
 
 ID_COLUMNS = ["shot_id", "window_index", "feature_name"]
-METRIC_COLUMNS = ["RMSE", "MAE"]
+METRIC_COLUMNS = ["RMSE", "MAE", "nan_fraction"]
 COLUMNS = ID_COLUMNS + METRIC_COLUMNS
-TASK_METRICS = ("NRMSE", "NMAE", "RMSE", "MAE")
+TASK_METRICS = ("NRMSE", "NMAE", "RMSE", "MAE", "nan_fraction")
 
 METRIC_MEAN_COLUMNS = tuple(f"{m}_mean" for m in TASK_METRICS)
 METRIC_STD_COLUMNS = tuple(f"{m}_std_pop" for m in TASK_METRICS)
@@ -96,8 +95,15 @@ def compute_windows_metrics(
 
     """
 
-    rmse_per_sample = np.sqrt(np.mean((y_target - y_pred) ** 2, axis=1))
-    mae_per_sample = np.mean(np.abs(y_target - y_pred), axis=1)
+    # Errors (ignore NaNs in calculations)
+    diff = y_target - y_pred
+
+    rmse_per_sample = np.sqrt(np.nanmean(diff**2, axis=1))
+    mae_per_sample = np.nanmean(np.abs(diff), axis=1)
+
+    # NaN percentage per sample
+    nan_mask = np.isnan(y_target)
+    nan_pct_per_sample = np.mean(nan_mask, axis=1)  # fraction of NaNs (0–1)
 
     # Build columns explicitly to preserve numeric dtypes (avoid mixed-type upcast).
     return pd.DataFrame(
@@ -107,6 +113,7 @@ def compute_windows_metrics(
             "feature_name": np.asarray([feature_name] * len(rmse_per_sample), dtype=object),
             "RMSE": np.asarray(rmse_per_sample, dtype=float),
             "MAE": np.asarray(mae_per_sample, dtype=float),
+            "nan_fraction": np.asarray(nan_pct_per_sample, dtype=float),
         }
     )
 
@@ -357,7 +364,8 @@ def _extract_task_summary_from_task_metrics(
         print(f"Warning: task {task} was yet evaluated, the corresponding files were not found.")
         return None, None
 
-    df = pd.read_csv(file_path)
+    df = pd.read_csv(file_path)  # noqa - Ignore missing parameter(s)
+    df = cast(pd.DataFrame, df)
     if "feature_name" not in df.columns:
         print(f"Warning: {file_path} has no feature_name column. Skipping task {task}.")
         return None, None
@@ -369,7 +377,7 @@ def _extract_task_summary_from_task_metrics(
         return None, None
 
     row = task_rows.iloc[0]
-    summary = {"task": task}
+    summary: dict[str, Any] = {"task": task}
     for col in TASK_SUMMARY_COLUMNS:
         summary[col] = row[col] if col in row.index else np.nan
 
@@ -413,7 +421,8 @@ def _extract_task_summary_from_shots_metrics(task: str, output_dir: Union[str, P
         print(f"Warning: task {task} was yet evaluated, the corresponding files were not found.")
         return None
 
-    df = pd.read_csv(file_path)
+    df = pd.read_csv(file_path)  # noqa - Ignore missing parameter(s)
+    df = cast(pd.DataFrame, df)
     if "shot_id" not in df.columns:
         print(f"Warning: data loaded from {file_path} has no shot_id column. Skipping task {task}.")
         return None
@@ -457,7 +466,8 @@ def _extract_task_summary_from_windows_metrics(
         print(f"Warning: task {task} was yet evaluated, the corresponding files were not found.")
         return None, None
 
-    df = pd.read_csv(file_path)
+    df = pd.read_csv(file_path)  # noqa - Ignore missing parameter(s)
+    df = cast(pd.DataFrame, df)
     df_signals, df_task_shots, _ = aggregate_windows_metrics(df=df)
     summary = {"task": task, **_build_task_summary_row_from_shots(df_task_shots=df_task_shots)}
     signal_rows = df_signals.reset_index().assign(task=task)

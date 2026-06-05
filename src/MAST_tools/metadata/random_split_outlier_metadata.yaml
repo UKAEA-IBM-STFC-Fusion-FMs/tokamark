@@ -46,14 +46,17 @@
 - magnetics-b_field_pol_probe_omv_voltage
 15741:
 - thomson_scattering-n_e
-- thomson_scattering-t_e
 - equilibrium-x_point_r
+- thomson_scattering-t_e
 15926:
-- equilibrium-bphi_rmag
-- equilibrium-beta_normal
 - equilibrium-beta_pol
+- equilibrium-beta_normal
+- equilibrium-dpressure_dpsi
+- equilibrium-f_df_dpsi
+- equilibrium-bphi_rmag
 17404:
 - equilibrium-bphi_rmag
+- equilibrium-dpressure_dpsi
 19450:
 - soft_x_rays-horizontal_cam_upper
 19453:
@@ -127,86 +130,86 @@
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 12745:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13041:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13042:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13043:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13044:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13045:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13046:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13047:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13048:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13049:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13050:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13051:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13052:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13053:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13054:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13055:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13056:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13057:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13058:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13059:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13060:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13061:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13062:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13063:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13064:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13065:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13066:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13140:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
@@ -253,337 +256,337 @@
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 13830:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13831:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13832:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13833:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13834:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13835:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13836:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13837:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13838:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13841:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13846:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13851:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13853:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13854:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13856:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13859:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13860:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13861:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13862:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13864:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13865:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13866:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13867:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13868:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13869:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13870:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13872:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13877:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13878:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13882:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13883:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13884:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13887:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13889:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13890:
+- soft_x_rays-horizontal_cam_upper
 - thomson_scattering-n_e
 - soft_x_rays-horizontal_cam_lower
 - thomson_scattering-t_e
-- soft_x_rays-horizontal_cam_upper
 13891:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13892:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13893:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13894:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13897:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13898:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13900:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13901:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13902:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13903:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13904:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13905:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13906:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13907:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13909:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13912:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13938:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13942:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13944:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13945:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13948:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13949:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13950:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13951:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13959:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13961:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13962:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13963:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13964:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13965:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13968:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13969:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13970:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13972:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13973:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13974:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13975:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13976:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13977:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13978:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13980:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13981:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13982:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13983:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13984:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13985:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13987:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13988:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13989:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13991:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13992:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13993:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13994:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13995:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13998:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 13999:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14000:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14001:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14002:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14003:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14004:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14005:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14006:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14008:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14009:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14011:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14014:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14015:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14016:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14017:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14022:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14023:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14024:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14026:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14027:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 14276:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
@@ -591,17 +594,17 @@
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 15125:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 15126:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 15128:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 15129:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 15635:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
@@ -609,8 +612,8 @@
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 16067:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 16217:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
@@ -666,8 +669,8 @@
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 17357:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 17363:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
@@ -681,8 +684,8 @@
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 18326:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 18340:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
@@ -753,11 +756,11 @@
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 19599:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 19607:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 19910:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
@@ -816,8 +819,8 @@
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 20256:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 20419:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
@@ -837,116 +840,116 @@
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 20773:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 20878:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 21005:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 21428:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 21479:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 21502:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 21565:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 21567:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 21574:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 21594:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 21732:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 21904:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 21997:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 21998:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 21999:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22008:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22016:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22017:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22032:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22035:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22036:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22316:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22419:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22424:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22498:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22508:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22509:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22526:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22527:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22528:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22534:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22538:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22545:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22561:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22567:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22622:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 22712:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 23141:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
@@ -1056,40 +1059,40 @@
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 24626:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 24730:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 24732:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 24762:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 24804:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 24805:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 24833:
+- soft_x_rays-horizontal_cam_upper
 - thomson_scattering-n_e
 - soft_x_rays-horizontal_cam_lower
 - thomson_scattering-t_e
-- soft_x_rays-horizontal_cam_upper
 24912:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 24913:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 24922:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 25009:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 25111:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
@@ -1104,102 +1107,102 @@
 - thomson_scattering-t_e
 25260:
 - magnetics-b_field_pol_probe_obv_field
+- magnetics-b_field_pol_probe_obr_field
 - magnetics-b_field_tor_probe_cc_field
+- magnetics-b_field_pol_probe_omv_voltage
 - magnetics-b_field_pol_probe_ccbv_field
 - magnetics-b_field_tor_probe_saddle_voltage
-- magnetics-b_field_pol_probe_omv_voltage
-- magnetics-b_field_pol_probe_obr_field
 25261:
 - magnetics-b_field_pol_probe_obv_field
+- magnetics-b_field_pol_probe_obr_field
 - magnetics-b_field_tor_probe_cc_field
+- magnetics-b_field_pol_probe_omv_voltage
 - magnetics-b_field_pol_probe_ccbv_field
 - magnetics-b_field_tor_probe_saddle_voltage
-- magnetics-b_field_pol_probe_omv_voltage
-- magnetics-b_field_pol_probe_obr_field
 25262:
 - magnetics-b_field_pol_probe_obv_field
+- magnetics-b_field_pol_probe_obr_field
 - magnetics-b_field_tor_probe_cc_field
+- magnetics-b_field_pol_probe_omv_voltage
 - magnetics-b_field_pol_probe_ccbv_field
 - magnetics-b_field_tor_probe_saddle_voltage
-- magnetics-b_field_pol_probe_omv_voltage
-- magnetics-b_field_pol_probe_obr_field
 25263:
 - magnetics-b_field_pol_probe_obv_field
+- magnetics-b_field_pol_probe_obr_field
 - magnetics-b_field_tor_probe_cc_field
+- magnetics-b_field_pol_probe_omv_voltage
 - magnetics-b_field_pol_probe_ccbv_field
 - magnetics-b_field_tor_probe_saddle_voltage
-- magnetics-b_field_pol_probe_omv_voltage
-- magnetics-b_field_pol_probe_obr_field
 25264:
 - magnetics-b_field_pol_probe_obv_field
+- magnetics-b_field_pol_probe_obr_field
 - magnetics-b_field_tor_probe_cc_field
+- magnetics-b_field_pol_probe_omv_voltage
 - magnetics-b_field_pol_probe_ccbv_field
 - magnetics-b_field_tor_probe_saddle_voltage
-- magnetics-b_field_pol_probe_omv_voltage
-- magnetics-b_field_pol_probe_obr_field
 25265:
 - magnetics-b_field_pol_probe_obv_field
+- magnetics-b_field_pol_probe_obr_field
 - magnetics-b_field_tor_probe_cc_field
+- magnetics-b_field_pol_probe_omv_voltage
 - magnetics-b_field_pol_probe_ccbv_field
 - magnetics-b_field_tor_probe_saddle_voltage
-- magnetics-b_field_pol_probe_omv_voltage
-- magnetics-b_field_pol_probe_obr_field
 25266:
 - magnetics-b_field_pol_probe_obv_field
+- magnetics-b_field_pol_probe_obr_field
 - magnetics-b_field_tor_probe_cc_field
+- magnetics-b_field_pol_probe_omv_voltage
 - magnetics-b_field_pol_probe_ccbv_field
 - magnetics-b_field_tor_probe_saddle_voltage
-- magnetics-b_field_pol_probe_omv_voltage
-- magnetics-b_field_pol_probe_obr_field
 25267:
 - magnetics-b_field_pol_probe_obv_field
+- magnetics-b_field_pol_probe_obr_field
 - magnetics-b_field_tor_probe_cc_field
+- magnetics-b_field_pol_probe_omv_voltage
 - magnetics-b_field_pol_probe_ccbv_field
 - magnetics-b_field_tor_probe_saddle_voltage
-- magnetics-b_field_pol_probe_omv_voltage
-- magnetics-b_field_pol_probe_obr_field
 25268:
 - magnetics-b_field_pol_probe_obv_field
+- magnetics-b_field_pol_probe_obr_field
 - magnetics-b_field_tor_probe_cc_field
+- magnetics-b_field_pol_probe_omv_voltage
 - magnetics-b_field_pol_probe_ccbv_field
 - magnetics-b_field_tor_probe_saddle_voltage
-- magnetics-b_field_pol_probe_omv_voltage
-- magnetics-b_field_pol_probe_obr_field
 25269:
 - magnetics-b_field_pol_probe_obv_field
+- magnetics-b_field_pol_probe_obr_field
 - magnetics-b_field_tor_probe_cc_field
+- magnetics-b_field_pol_probe_omv_voltage
 - magnetics-b_field_pol_probe_ccbv_field
 - magnetics-b_field_tor_probe_saddle_voltage
-- magnetics-b_field_pol_probe_omv_voltage
-- magnetics-b_field_pol_probe_obr_field
 25270:
 - magnetics-b_field_pol_probe_obv_field
+- magnetics-b_field_pol_probe_obr_field
 - magnetics-b_field_tor_probe_cc_field
+- magnetics-b_field_pol_probe_omv_voltage
 - magnetics-b_field_pol_probe_ccbv_field
 - magnetics-b_field_tor_probe_saddle_voltage
-- magnetics-b_field_pol_probe_omv_voltage
-- magnetics-b_field_pol_probe_obr_field
 25272:
 - magnetics-b_field_pol_probe_obv_field
+- magnetics-b_field_pol_probe_obr_field
 - magnetics-b_field_tor_probe_cc_field
+- magnetics-b_field_pol_probe_omv_voltage
 - magnetics-b_field_pol_probe_ccbv_field
 - magnetics-b_field_tor_probe_saddle_voltage
-- magnetics-b_field_pol_probe_omv_voltage
-- magnetics-b_field_pol_probe_obr_field
 25273:
 - magnetics-b_field_pol_probe_obv_field
+- magnetics-b_field_pol_probe_obr_field
 - magnetics-b_field_tor_probe_cc_field
+- magnetics-b_field_pol_probe_omv_voltage
 - magnetics-b_field_pol_probe_ccbv_field
 - magnetics-b_field_tor_probe_saddle_voltage
-- magnetics-b_field_pol_probe_omv_voltage
-- magnetics-b_field_pol_probe_obr_field
 25274:
 - magnetics-b_field_pol_probe_obv_field
+- magnetics-b_field_pol_probe_obr_field
 - magnetics-b_field_tor_probe_cc_field
+- magnetics-b_field_pol_probe_omv_voltage
 - magnetics-b_field_pol_probe_ccbv_field
 - magnetics-b_field_tor_probe_saddle_voltage
-- magnetics-b_field_pol_probe_omv_voltage
-- magnetics-b_field_pol_probe_obr_field
 25607:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
@@ -1837,10 +1840,10 @@
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 26072:
+- soft_x_rays-horizontal_cam_upper
 - thomson_scattering-n_e
 - soft_x_rays-horizontal_cam_lower
 - thomson_scattering-t_e
-- soft_x_rays-horizontal_cam_upper
 26073:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
@@ -1875,10 +1878,10 @@
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 26088:
+- soft_x_rays-horizontal_cam_upper
 - thomson_scattering-n_e
 - soft_x_rays-horizontal_cam_lower
 - thomson_scattering-t_e
-- soft_x_rays-horizontal_cam_upper
 26094:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
@@ -2225,10 +2228,10 @@
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 26262:
+- soft_x_rays-horizontal_cam_upper
 - thomson_scattering-n_e
 - soft_x_rays-horizontal_cam_lower
 - thomson_scattering-t_e
-- soft_x_rays-horizontal_cam_upper
 26263:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
@@ -2977,10 +2980,10 @@
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 26768:
+- soft_x_rays-horizontal_cam_upper
 - thomson_scattering-n_e
 - soft_x_rays-horizontal_cam_lower
 - thomson_scattering-t_e
-- soft_x_rays-horizontal_cam_upper
 26769:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
@@ -3459,8 +3462,8 @@
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 27044:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 27046:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
@@ -3876,14 +3879,14 @@
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 27496:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 27497:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 27501:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 27517:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
@@ -3891,17 +3894,17 @@
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 27870:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 28074:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 28097:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 28133:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 28165:
 - thomson_scattering-n_e
 - thomson_scattering-t_e
@@ -3915,8 +3918,8 @@
 - thomson_scattering-n_e
 - thomson_scattering-t_e
 28910:
-- soft_x_rays-horizontal_cam_lower
 - soft_x_rays-horizontal_cam_upper
+- soft_x_rays-horizontal_cam_lower
 29582:
 - thomson_scattering-n_e
 - thomson_scattering-t_e

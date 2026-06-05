@@ -7,24 +7,34 @@ import argparse
 import os
 from pathlib import Path
 from collections.abc import Mapping
-from typing import Any, Sequence
+from typing import Any, Sequence, cast, Literal
 import numpy as np
 from multiprocessing import cpu_count
 import psutil
 from datetime import datetime
 
-from torch import ones_like
+import torch
 from torch import Tensor as TorchTensor
 from torch.utils.data import DataLoader
 from torch.utils.data._utils.collate import default_collate  # noqa - Ignore "access to protected method" warning
 import torch.multiprocessing as mp
 
 from MAST_tools.utils.general_utils import warning_print
+from MAST_tools.utils.path_utils import (
+    RANDOM_SPLIT_OUTLIER_METADATA_FILE,
+    TEMPORAL_SPLIT_OUTLIER_METADATA_FILE,
+)
 from tokamark.tools.utils import get_config_from_yaml
 from tokamark.tasks import get_task_config, get_task_metadata, get_signals_metadata
 from tokamark.data_split import get_train_test_val_shots
 from tokamark.data import initialize_MAST_dataset, initialize_TokaMark_dataset
 from tokamark.evaluator import WindowMetricsAccumulator, compute_metrics, compute_summary_metrics
+from tokamark.tools.path import (
+    RANDOM_SPLIT_TOKAMARK_DATA_SPLITS_FILE,
+    RANDOM_SPLIT_SIGNALS_STATS_FILE,
+    TEMPORAL_SPLIT_TOKAMARK_DATA_SPLITS_FILE,
+    TEMPORAL_SPLIT_SIGNALS_STATS_FILE,
+)
 
 # ----------------------------------------------------------------------------------------------------------------------
 
@@ -103,11 +113,13 @@ class PersistenceTransform:
             "y": get_signals_data("output"),
         }
 
+        # ..............................................................................................................
+
 
 # ----------------------------------------------------------------------------------------------------------------------
 def MAST_collate_fn(  # noqa - Ignore lowercase warning
     batch: Sequence, verbose: bool = True
-) -> list[Any]:
+) -> list | None:
     """
     MAST collate function.
 
@@ -121,8 +133,8 @@ def MAST_collate_fn(  # noqa - Ignore lowercase warning
 
     Returns
     -------
-    list[Any]
-        Flattened batch.
+    list | None
+        Flattened batch, or None if batch is empty.
 
     """
 
@@ -136,7 +148,6 @@ def MAST_collate_fn(  # noqa - Ignore lowercase warning
 
     # New (working) approach
     flattened_batch = [(item["shot_id"], item["window_index"], item["x"], item["y"]) for item in batch]
-
     flattened_batch = default_collate(batch=flattened_batch) if (len(flattened_batch) > 0) else None
 
     if verbose:
@@ -147,6 +158,7 @@ def MAST_collate_fn(  # noqa - Ignore lowercase warning
         if flattened_batch is None:
             print("batch is None")
         else:
+            flattened_batch = cast(list, flattened_batch)
             print(f"The batch contains: {len(batch)} shots and {len(flattened_batch[0])} samples")
 
             x = flattened_batch[2]
@@ -161,9 +173,27 @@ def MAST_collate_fn(  # noqa - Ignore lowercase warning
 
 
 # ----------------------------------------------------------------------------------------------------------------------
+def forward_fill_last_dim(x: Any):
+    """Forward-fill last dimension of the specified object."""
+
+    # x: (..., T)
+    mask = torch.isnan(x)
+
+    # Indices of valid values
+    idx = torch.where(~mask, torch.arange(x.size(-1), device=x.device), 0)
+
+    # Forward-fill indices using cumulative max
+    idx = idx.cummax(dim=-1).values
+
+    # Gather values using filled indices
+    return torch.gather(x, dim=-1, index=idx)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
 def persistence_evaluation_loop(  # NOSONAR - Ignore cognitive complexity
     test_dataloader: DataLoader,
     feature_names: list[str],
+    signal_metadata_path: str,
     accumulator: WindowMetricsAccumulator,
     model: str = "persistence",
 ):
@@ -176,6 +206,8 @@ def persistence_evaluation_loop(  # NOSONAR - Ignore cognitive complexity
         Test DataLoader instance.
     feature_names : list[str]
         List of feature (signal) names.
+    signal_metadata_path : str
+        Target file path for signals metadata.
     accumulator : WindowMetricsAccumulator
         Input WindowMetricsAccumulator instance.
     model : str
@@ -189,7 +221,7 @@ def persistence_evaluation_loop(  # NOSONAR - Ignore cognitive complexity
     """
 
     # ..................................................................................................................
-    def contains_nans(data: Any) -> bool:
+    def contains_nans(data: Any) -> bool:  # noqa - Ignore unused function warning
         """Check if given data contains NaN values."""
         return any(np.isnan(x_).any() for x_ in data)
 
@@ -214,15 +246,25 @@ def persistence_evaluation_loop(  # NOSONAR - Ignore cognitive complexity
 
         y_pred = {}
         if model.startswith("persistence"):
-            for key in x_test:
-                last = x_test[key][..., -1].unsqueeze(-1)
-                if not contains_nans(data=last):
-                    y_pred[key] = last.expand_as(other=y_test[key])
+            signal_metadata = get_signals_metadata(file_path=signal_metadata_path)
+            for key, x in x_test.items():
+                x_test_filled = forward_fill_last_dim(x=x)
+                last = x_test_filled[..., -1].unsqueeze(-1)
+
+                # 🔁 Fallback: replace remaining NaNs with mean
+                if torch.isnan(last).any():
+                    warning_print("Fallback in persistence model due to NaN presence: NaNs replaced with mean.")
+                    mean = signal_metadata[key]["mean"]
+                    last = torch.nan_to_num(input=last, nan=mean)
+
+                y_pred[key] = last.expand_as(other=y_test[key])
+
         elif model.startswith("mean"):
-            signal_metadata = get_signals_metadata()
+            signal_metadata = get_signals_metadata(file_path=signal_metadata_path)
             for key in y_test:
                 mean = signal_metadata[key]["mean"]
-                y_pred[key] = ones_like(input=y_test[key]) * mean
+                y_pred[key] = torch.ones_like(input=y_test[key]) * mean
+
         else:
             warning_print(f"Persistence pipeline: model {model} is not known.")
 
@@ -253,7 +295,9 @@ def persistence_evaluation_loop(  # NOSONAR - Ignore cognitive complexity
 
 
 # ----------------------------------------------------------------------------------------------------------------------
-def run_persistence_pipeline(task: str, pipeline_config: Mapping[str, Any]) -> None:
+def run_persistence_pipeline(
+    task: str, split: Literal["random", "temporal"], pipeline_config: Mapping[str, Any]
+) -> None:
     """
 
     Run persistence pipeline.
@@ -262,6 +306,8 @@ def run_persistence_pipeline(task: str, pipeline_config: Mapping[str, Any]) -> N
     ----------
     task : str
         Target benchmark task.
+    split : Literal["random", "temporal"]
+        Splitting method to be used.
     pipeline_config : Mapping[str, Any]
         Dictionary with pipeline configuration.
 
@@ -270,6 +316,27 @@ def run_persistence_pipeline(task: str, pipeline_config: Mapping[str, Any]) -> N
     None
 
     """
+
+    # ..................................................................................................................
+    # Configure proper split
+    # ..................................................................................................................
+
+    if split == "random":
+        print("Random splitting")
+
+        DATA_SPLIT = RANDOM_SPLIT_TOKAMARK_DATA_SPLITS_FILE  # noqa - Ignore lowercase warning
+        OUTLIER_FILE = RANDOM_SPLIT_OUTLIER_METADATA_FILE  # noqa - Ignore lowercase warning
+        SIGNAL_STATS = RANDOM_SPLIT_SIGNALS_STATS_FILE  # noqa - Ignore lowercase warning
+
+    elif split == "temporal":
+        print("Temporal splitting")
+
+        DATA_SPLIT = TEMPORAL_SPLIT_TOKAMARK_DATA_SPLITS_FILE  # noqa - Ignore lowercase warning
+        OUTLIER_FILE = TEMPORAL_SPLIT_OUTLIER_METADATA_FILE  # noqa - Ignore lowercase warning
+        SIGNAL_STATS = TEMPORAL_SPLIT_SIGNALS_STATS_FILE  # noqa - Ignore lowercase warning
+
+    else:
+        raise ValueError(f"Unknown split: {split}")
 
     # ..................................................................................................................
     # Load task configuration and modify it to keep auto-regressive data
@@ -348,7 +415,9 @@ def run_persistence_pipeline(task: str, pipeline_config: Mapping[str, Any]) -> N
         # Initialize MAST datasets
         # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-        _, test_shots_, _ = get_train_test_val_shots(**pipeline_config["get_shots_settings"])
+        _, test_shots_, _ = get_train_test_val_shots(
+            **pipeline_config["get_shots_settings"], data_splits_file_path=DATA_SPLIT
+        )
         print(f"Number of test shots: {len(test_shots_)}")
 
         test_mast_dataset = initialize_MAST_dataset(
@@ -356,7 +425,8 @@ def run_persistence_pipeline(task: str, pipeline_config: Mapping[str, Any]) -> N
             shots_list=test_shots_,
             local_flag=pipeline_config["local"],
             use_std_scaling=False,
-            return_incomplete_shots=True,
+            remove_outliers=True,
+            outlier_metadata_file=OUTLIER_FILE,
             store_manager_settings=pipeline_config["store_manager_settings"],
         )
 
@@ -369,7 +439,9 @@ def run_persistence_pipeline(task: str, pipeline_config: Mapping[str, Any]) -> N
         )
 
         test_dataloader = DataLoader(
-            dataset=test_dataset, collate_fn=MAST_collate_fn, **pipeline_config["dataloader_settings"]
+            dataset=test_dataset,  # noqa - Ignore expected type warning
+            collate_fn=MAST_collate_fn,
+            **pipeline_config["dataloader_settings"],
         )
 
         # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -381,6 +453,7 @@ def run_persistence_pipeline(task: str, pipeline_config: Mapping[str, Any]) -> N
         persistence_evaluation_loop(
             test_dataloader=test_dataloader,
             feature_names=chosen_signals,
+            signal_metadata_path=SIGNAL_STATS,
             accumulator=accumulator,
             model=pipeline_config["persistence_settings"]["model"],
         )
@@ -391,7 +464,7 @@ def run_persistence_pipeline(task: str, pipeline_config: Mapping[str, Any]) -> N
 
         compute_metrics(
             task=task,
-            output_dir=pipeline_config["persistence_settings"]["output_dir"],
+            output_dir=Path(pipeline_config["persistence_settings"]["output_dir"]) / split,
             window_metrics_accumulator=accumulator,
             save_windows_metrics=pipeline_config["persistence_settings"]["save_windows_metrics"],
             save_task_metrics=pipeline_config["persistence_settings"]["save_task_metrics"],
@@ -417,6 +490,7 @@ if __name__ == "__main__":
         default="persistence",
         help="Target model for the persistence pipeline.",
     )
+    parser.add_argument("--split", type=str, choices=["random", "temporal"], default="random", help="Splitting used.")
     parser.add_argument("--demo_mode", action="store_true", help="Activate demo mode.")
     parser.add_argument(
         "--demo_suffix", type=str, default="_DEMO", help="Suffix used in demo mode when saving results."
@@ -452,14 +526,14 @@ if __name__ == "__main__":
     # Looping over auto-regressive tasks
     # ------------------------------------------------------------------------------------------------------------------
 
-    output_dir = config["persistence_settings"]["output_dir"]
+    output_dir = Path(config["persistence_settings"]["output_dir"]) / args.split
 
     print(f"Start time: {datetime.now()}\n")
 
     for task_ in config["persistence_settings"]["ar_tasks"]:
         print("---------------------------------------------")
         print(f"Running persistence pipeline for {task_}, model `{args.persistence_model}`...\n")
-        run_persistence_pipeline(task=task_, pipeline_config=config)
+        run_persistence_pipeline(task=task_, split=args.split, pipeline_config=config)
         print(f"\nFinished `{args.persistence_model}` pipeline for {task_} [{datetime.now()}].")
         print("=========================================================\n")
 
